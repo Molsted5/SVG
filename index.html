@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Twinkling Starfield</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg">
+        <defs>
+        <!-- Base starfield filter -->
+        <filter id="starfield">
+            <feTurbulence baseFrequency="0.4" seed="1" result="noise"/>
+            <feColorMatrix id="starMatrix"
+                        in="noise"
+                        type="matrix"
+                        values="0 0 0 8 -5
+                                0 0 0 8 -5
+                                0 0 0 8 -5
+                                0 0 0 0 1"/>
+        </filter>
+
+        <!-- Brightened starfield filter (same noise, animated brightness) -->
+        <filter id="brightStars">
+            <feTurbulence baseFrequency="0.4" seed="1" result="noise"/>
+            <feColorMatrix id="brightMatrix"
+                        in="noise"
+                        type="matrix"
+                        values="0 0 0 8 -5
+                                0 0 0 8 -5
+                                0 0 0 8 -5
+                                0 0 0 0 1">
+            <!-- Brighten -->
+            <animate id="brightAnim"
+                    attributeName="values"
+                    dur="1s"
+                    repeatCount="1"
+                    fill="freeze"
+                    begin="1"
+                    from="0 0 0 8 -5
+                            0 0 0 8 -5
+                            0 0 0 8 -5
+                            0 0 0 0 1"
+                    to="0 0 0 32 -20
+                        0 0 0 32 -20
+                        0 0 0 32 -20
+                        0 0 0 0 1"/>
+            <!-- Darken -->
+            <animate id="darkAnim"
+                    attributeName="values"
+                    dur="1s"
+                    repeatCount="1"
+                    fill="freeze"
+                    begin="indefinite"
+                    from="0 0 0 32 -20
+                            0 0 0 32 -20
+                            0 0 0 32 -20
+                            0 0 0 0 1"
+                    to="0 0 0 8 -5
+                        0 0 0 8 -5
+                        0 0 0 8 -5
+                        0 0 0 0 1"/>
+            </feColorMatrix>
+        </filter>
+        
+        <!-- Mask region where stars will brighten -->
+            <mask id="twinkleMask">
+                <rect width="100%" height="100%" fill="black"/>
+                <circle id="maskCircle" r="100" fill="white"/>
+            </mask>
+        </defs>
+
+        <!-- Base starfield (steady, covers whole sky) -->
+        <rect width="100%" height="100%" filter="url(#starfield)" />
+
+        <!-- Brightened stars only inside mask -->
+        <rect width="100%" height="100%" filter="url(#brightStars)" mask="url(#twinkleMask)" />
+    </svg>
+
+<script src="script.js"></script>
+</body>
+</html>
